@@ -111,93 +111,93 @@ export const LandingSection: React.FC<LandingSectionProps> = ({
         </div>
       </section>
 
-      {/* Standout Mission & Vision Editorial Anchor */}
+      {/* Standout Mission & Vision — Separate Cards */}
       <section
         aria-label={`${mv.missionLabel} & ${mv.visionLabel}`}
-        className="bg-slate-900 text-white rounded-2xl border border-slate-800 overflow-hidden"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Mission Column (7 cols) */}
-          <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-            <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-teal-300 tracking-wide">
-                <Target className="w-4 h-4 shrink-0" />
-                <span>{mv.missionLabel}</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug">
-                {mv.missionStatement}
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                {mv.missionDetail}
-              </p>
+        {/* Mission Card */}
+        <div className="lg:col-span-6 bg-slate-900 text-white rounded-2xl border border-slate-800 p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="space-y-5">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-teal-300 tracking-wide">
+              <Target className="w-4 h-4 shrink-0" />
+              <span>{mv.missionLabel}</span>
             </div>
-
-            <div className="pt-6 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">{mv.commitments.c1Title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{mv.commitments.c1Desc}</p>
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">{mv.commitments.c2Title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{mv.commitments.c2Desc}</p>
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-sm font-semibold text-white">{mv.commitments.c3Title}</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">{mv.commitments.c3Desc}</p>
-              </div>
-            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+              {mv.missionStatement}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              {mv.missionDetail}
+            </p>
           </div>
 
-          {/* Vision Column (5 cols) */}
-          <div className="lg:col-span-5 bg-teal-950/80 border-t lg:border-t-0 lg:border-s border-teal-800/60 p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300 tracking-wide">
-                <Compass className="w-4 h-4 shrink-0" />
-                <span>{mv.visionLabel}</span>
+          <div className="pt-6 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{mv.commitments.c1Title}</h3>
+              <p className="text-xs text-slate-300 leading-relaxed">{mv.commitments.c1Desc}</p>
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{mv.commitments.c2Title}</h3>
+              <p className="text-xs text-slate-300 leading-relaxed">{mv.commitments.c2Desc}</p>
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">{mv.commitments.c3Title}</h3>
+              <p className="text-xs text-slate-300 leading-relaxed">{mv.commitments.c3Desc}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Vision Card */}
+        <div className="lg:col-span-6 bg-teal-950 text-white rounded-2xl border border-teal-800 p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300 tracking-wide">
+              <Compass className="w-4 h-4 shrink-0" />
+              <span>{mv.visionLabel}</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+              {mv.visionStatement}
+            </h2>
+            <p className="text-sm sm:text-base text-teal-100/85 leading-relaxed">
+              {mv.visionDetail}
+            </p>
+          </div>
+
+          <div className="space-y-5">
+            <div className="divide-y divide-teal-800/70 border-t border-b border-teal-800/70">
+              <div className="py-3.5 flex items-start gap-3">
+                <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums pt-0.5 shrink-0">
+                  {mv.horizonItems.h1Num}
+                </span>
+                <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                  {mv.horizonItems.h1Text}
+                </p>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
-                {mv.visionStatement}
-              </h2>
-              <p className="text-sm text-teal-100/85 leading-relaxed">{mv.visionDetail}</p>
+              <div className="py-3.5 flex items-start gap-3">
+                <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums pt-0.5 shrink-0">
+                  {mv.horizonItems.h2Num}
+                </span>
+                <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                  {mv.horizonItems.h2Text}
+                </p>
+              </div>
+              <div className="py-3.5 flex items-start gap-3">
+                <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums pt-0.5 shrink-0">
+                  {mv.horizonItems.h3Num}
+                </span>
+                <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                  {mv.horizonItems.h3Text}
+                </p>
+              </div>
             </div>
 
-            <div className="space-y-4">
-              <div className="divide-y divide-teal-800/60 border-t border-b border-teal-800/60">
-                <div className="py-3.5 flex items-start gap-3">
-                  <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums pt-0.5 shrink-0">
-                    {mv.horizonItems.h1Num}
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
-                    {mv.horizonItems.h1Text}
-                  </p>
-                </div>
-                <div className="py-3.5 flex items-start gap-3">
-                  <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums pt-0.5 shrink-0">
-                    {mv.horizonItems.h2Num}
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
-                    {mv.horizonItems.h2Text}
-                  </p>
-                </div>
-                <div className="py-3.5 flex items-start gap-3">
-                  <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums pt-0.5 shrink-0">
-                    {mv.horizonItems.h3Num}
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
-                    {mv.horizonItems.h3Text}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onNavigateTab('accredited')}
-                className="w-full sm:w-auto px-5 py-3 text-sm font-semibold text-slate-900 bg-white rounded-lg hover:bg-teal-50 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px]"
-              >
-                <span>{mv.ctaPrimary}</span>
-                <ArrowRight className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('accredited')}
+              className="w-full sm:w-auto px-5 py-3 text-sm font-semibold text-slate-900 bg-white rounded-lg hover:bg-teal-50 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px]"
+            >
+              <span>{mv.ctaPrimary}</span>
+              <ArrowRight className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </div>
       </section>

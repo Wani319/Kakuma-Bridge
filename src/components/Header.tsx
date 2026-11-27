@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import { TRANSLATIONS } from '../i18n/translations';
 
@@ -6,6 +6,7 @@ export type ActiveTab =
   | 'overview'
   | 'about'
   | 'accredited'
+  | 'mentors'
   | 'student'
   | 'skills'
   | 'safety'
@@ -26,10 +27,12 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { lang } = useI18n();
   const t = TRANSLATIONS[lang];
+  const [logoFailed, setLogoFailed] = useState(false);
 
   const navItems: { id: ActiveTab; label: string }[] = [
     { id: 'about', label: t.nav.about },
     { id: 'accredited', label: t.nav.opportunities },
+    { id: 'mentors', label: t.nav.mentors },
     { id: 'student', label: t.nav.pathways },
     { id: 'skills', label: t.nav.digitalSkills },
     { id: 'safety', label: t.nav.safetyGuide },
@@ -37,17 +40,32 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
         <button
           type="button"
           onClick={() => onSelectTab('overview')}
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-teal-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded"
+          aria-label={t.brand}
+          className="shrink-0 flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 rounded"
         >
-          {t.brand}
+          {!logoFailed ? (
+            <span className="h-14 w-28 overflow-hidden flex items-center justify-center">
+              <img
+                src="/assets/aistudio/Kakuma_b4b7f9bb.png"
+                alt={t.brand}
+                referrerPolicy="no-referrer"
+                onError={() => setLogoFailed(true)}
+                className="w-[106px] h-[106px] max-w-none object-contain mix-blend-multiply"
+              />
+            </span>
+          ) : (
+            <span className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap hover:text-teal-700 transition-colors">
+              {t.brand}
+            </span>
+          )}
         </button>
 
-        <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+        <nav className="hidden md:flex items-center gap-3.5 lg:gap-5 text-xs lg:text-sm font-medium text-slate-600">
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
             return (

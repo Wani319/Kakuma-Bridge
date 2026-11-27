@@ -4,6 +4,7 @@ export interface Translations {
   brand: string;
   nav: {
     opportunities: string;
+    mentors: string;
     pathways: string;
     digitalSkills: string;
     safetyGuide: string;
@@ -22,6 +23,7 @@ export interface Translations {
     home: string;
     signedInAs: string;
     accreditedOpportunities: string;
+    mentors: string;
     graduateView: string;
     organizationView: string;
     digitalSkills: string;
@@ -32,6 +34,7 @@ export interface Translations {
     tagline: string;
     home: string;
     about: string;
+    mentors: string;
     digitalSkills: string;
     antiScamGuide: string;
     partnerPortal: string;
@@ -410,6 +413,55 @@ export interface Translations {
     ctaStudent: string;
     ctaPartner: string;
   };
+  mentorsPage: {
+    kicker: string;
+    title: string;
+    subtitle: string;
+    statVerifiedCount: string;
+    statFeeLabel: string;
+    statFeeValue: string;
+    statRequestsLabel: string;
+    antiScamTitle: string;
+    antiScamDesc: string;
+    antiScamLink: string;
+    searchPlaceholder: string;
+    locationAll: string;
+    locationKakuma: string;
+    locationKalobeyei: string;
+    locationOnline: string;
+    trackAll: string;
+    verifiedTag: string;
+    zeroFeeBadge: string;
+    experienceSuffix: string;
+    languagesLabel: string;
+    availabilityLabel: string;
+    verificationCheckLabel: string;
+    verifyPortalLink: string;
+    requestBtn: string;
+    requestedBtn: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    resetFilters: string;
+    myRequestsTitle: string;
+    myRequestsClear: string;
+    modalTitlePrefix: string;
+    modalSubtitle: string;
+    modalTopicLabel: string;
+    modalTopics: string[];
+    modalChannelLabel: string;
+    modalChannels: string[];
+    modalContactLabel: string;
+    modalContactPlaceholder: string;
+    modalMessageLabel: string;
+    modalMessagePlaceholder: string;
+    modalPledge: string;
+    modalCancel: string;
+    modalSubmit: string;
+    errContact: string;
+    errMessage: string;
+    errPledge: string;
+    requestSentBanner: string;
+  };
   domains: {
     categories: Record<string, string>;
     tracks: Record<string, string>;
@@ -424,6 +476,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     brand: 'Kakuma Bridge',
     nav: {
       opportunities: 'Opportunities',
+      mentors: 'Mentors',
       pathways: 'Pathways',
       digitalSkills: 'Digital Skills',
       safetyGuide: 'Safety Guide',
@@ -442,6 +495,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       home: 'Home',
       signedInAs: 'Signed in as',
       accreditedOpportunities: 'Accredited Opportunities',
+      mentors: 'Verified Mentors',
       graduateView: 'Graduate View',
       organizationView: 'Organization View',
       digitalSkills: 'Digital Skills',
@@ -452,6 +506,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       tagline: 'Kakuma Bridge · Supporting Form Four Graduates Across Kakuma 1–4 & Kalobeyei',
       home: 'Home & Mission',
       about: 'About & Story',
+      mentors: 'Verified Mentors',
       digitalSkills: 'Digital Skills',
       antiScamGuide: 'Anti-Scam Guide',
       partnerPortal: 'Partner Portal',
@@ -880,6 +935,64 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ctaStudent: 'Open Graduate Portal',
       ctaPartner: 'Open Partner Portal',
     },
+    mentorsPage: {
+      kicker: 'Audited Zero-Fee Mentorship Network · Kakuma, Kalobeyei & Alumni Volunteers',
+      title: 'Verified Mentors Who Never Charge Students',
+      subtitle:
+        'Connect with 16 vetted educators, tech practitioners, trades masters, and refugee alumni guiding Form Four graduates to thrive in today’s AI, digital, green energy, and scholarship landscape.',
+      statVerifiedCount: 'Verified Mentors',
+      statFeeLabel: 'Strict Zero-Fee Rule',
+      statFeeValue: 'KSH 0',
+      statRequestsLabel: 'Your Free Requests',
+      antiScamTitle: 'Anti-Scam Verification Rule: Real Mentors Never Ask for Money',
+      antiScamDesc:
+        'Every mentor listed here is audited through registered camp hubs, technical institutes, or official alumni networks. If anyone impersonating a mentor asks for M-Pesa, airtime, or registration cash, stop immediately and report them.',
+      antiScamLink: 'Check Safety Academy',
+      searchPlaceholder: 'Search mentor name, organization, skill, or topic...',
+      locationAll: 'All Zones',
+      locationKakuma: 'Kakuma 1–4',
+      locationKalobeyei: 'Kalobeyei',
+      locationOnline: 'Online / Alumni',
+      trackAll: 'All Tracks',
+      verifiedTag: 'Verified Zero-Fee',
+      zeroFeeBadge: 'KSH 0 · No Fees',
+      experienceSuffix: 'yrs experience',
+      languagesLabel: 'Languages',
+      availabilityLabel: 'Free Sessions',
+      verificationCheckLabel: 'How verified',
+      verifyPortalLink: 'Official partner link',
+      requestBtn: 'Request Free Mentorship',
+      requestedBtn: 'Free Request Sent',
+      emptyTitle: 'No mentors match this filter yet',
+      emptyDesc: 'Try clearing your search or selecting All Tracks to view all 16 verified mentors.',
+      resetFilters: 'Show All Mentors',
+      myRequestsTitle: 'Your Submitted Free Mentorship Requests',
+      myRequestsClear: 'Clear History',
+      modalTitlePrefix: 'Request Free Session with',
+      modalSubtitle: 'Always KSH 0. Your request is logged locally with official anti-scam protection.',
+      modalTopicLabel: 'What do you need guidance on?',
+      modalTopics: [
+        'Choosing a bridging or vocational course after KCSE',
+        'Thriving in today’s digital / AI & remote work era',
+        'Scholarship documents & personal statement review',
+        'Building confidence and staying focused away from drugs',
+      ],
+      modalChannelLabel: 'Preferred Free Meeting Method',
+      modalChannels: ['In-Person Camp Hub Desk', 'Free SMS Callback', 'Official Email'],
+      modalContactLabel: 'Your Name & Phone or Hub Desk Contact',
+      modalContactPlaceholder: 'e.g. Samuel Gatluak · 0712 345 678',
+      modalMessageLabel: 'Your Question or Career Goal',
+      modalMessagePlaceholder:
+        'Share your KCSE grade, career dream, or challenge so your mentor can prepare useful advice...',
+      modalPledge:
+        'I understand verified Kakuma Bridge mentors NEVER ask for M-Pesa, airtime, or cash fees.',
+      modalCancel: 'Cancel',
+      modalSubmit: 'Send Free Request',
+      errContact: 'Please enter your name and phone/contact so the mentor desk can reach you.',
+      errMessage: 'Please write a short question or goal (at least 10 characters).',
+      errPledge: 'Please confirm the zero-fee anti-scam pledge before sending.',
+      requestSentBanner: 'Free mentorship request logged safely (KSH 0).',
+    },
     domains: {
       categories: {
         'Bridging Course': 'Bridging Course',
@@ -929,6 +1042,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     brand: 'Kakuma Bridge',
     nav: {
       opportunities: 'Fursa',
+      mentors: 'Washauri',
       pathways: 'Njia za Masomo',
       digitalSkills: 'Ujuzi wa Kidijitali',
       safetyGuide: 'Usalama Mtandaoni',
@@ -947,6 +1061,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       home: 'Nyumbani',
       signedInAs: 'Umeingia kama',
       accreditedOpportunities: 'Fursa Zilizothibitishwa',
+      mentors: 'Washauri Wamethibitishwa',
       graduateView: 'Mtazamo wa Mhitimu',
       organizationView: 'Mtazamo wa Shirika',
       digitalSkills: 'Ujuzi wa Kidijitali',
@@ -957,6 +1072,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       tagline: 'Kakuma Bridge · Kusaidia Wahitimu wa Kidato cha Nne Kakuma 1–4 na Kalobeyei',
       home: 'Nyumbani & Dhamira',
       about: 'Kuhusu Mwanzilishi',
+      mentors: 'Washauri Wamethibitishwa',
       digitalSkills: 'Ujuzi wa Kidijitali',
       antiScamGuide: 'Mwongozo wa Kuzuia Utapeli',
       partnerPortal: 'Langoni la Mashirika',
@@ -1382,6 +1498,64 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ctaStudent: 'Fungua Lango la Mhitimu',
       ctaPartner: 'Fungua Lango la Shirika',
     },
+    mentorsPage: {
+      kicker: 'Mtandao wa Ushauri wa Bure Uliothibitishwa · Kakuma, Kalobeyei & Wahitimu',
+      title: 'Washauri Wamethibitishwa Wasiotoza Fedha Kabisa',
+      subtitle:
+        'Ungana na wakufunzi 16 waliohakikiwa, wataalamu wa teknolojia, walimu wa ufundi, na wahitimu wakimbizi wanaowaongoza wahitimu wa Kidato cha Nne kufanikiwa katika enzi ya leo.',
+      statVerifiedCount: 'Washauri Wamethibitishwa',
+      statFeeLabel: 'Sera ya Bure Kabisa',
+      statFeeValue: 'KSH 0',
+      statRequestsLabel: 'Maombi Yako ya Bure',
+      antiScamTitle: 'Kanuni ya Kuzuia Utapeli: Mshauri Halisi Hatombi Pesa',
+      antiScamDesc:
+        'Kila mshauri hapa amethibitishwa kupitia vituo vilivyosajiliwa kambini, vyuo vya ufundi, au mitandao rasmi ya wahitimu. Mtu yeyote anayedai M-Pesa, muda wa maongezi, au pesa ya usajili ni tapeli—kataa mara moja.',
+      antiScamLink: 'Kagua Mwongozo wa Usalama',
+      searchPlaceholder: 'Tafuta jina la mshauri, shirika, ujuzi, au mada...',
+      locationAll: 'Kanda Zote',
+      locationKakuma: 'Kakuma 1–4',
+      locationKalobeyei: 'Kalobeyei',
+      locationOnline: 'Mtandaoni / Wahitimu',
+      trackAll: 'Taaluma Zote',
+      verifiedTag: 'Imethibitishwa · Bure',
+      zeroFeeBadge: 'KSH 0 · Hakuna Ada',
+      experienceSuffix: 'miaka ya uzoefu',
+      languagesLabel: 'Lugha',
+      availabilityLabel: 'Vipindi vya Bure',
+      verificationCheckLabel: 'Uthibitisho',
+      verifyPortalLink: 'Tovuti rasmi ya mshirika',
+      requestBtn: 'Omba Ushauri wa Bure',
+      requestedBtn: 'Ombi la Bure Limetumwa',
+      emptyTitle: 'Hakuna washauri wanaolingana na chaguo hili',
+      emptyDesc: 'Jaribu kufuta utafutaji au chagua Taaluma Zote kuona washauri wote 16.',
+      resetFilters: 'Onyesha Washauri Wote',
+      myRequestsTitle: 'Maombi Yako ya Ushauri wa Bure',
+      myRequestsClear: 'Futa Historia',
+      modalTitlePrefix: 'Omba Kipindi cha Bure na',
+      modalSubtitle: 'Daima KSH 0. Ombi lako linahifadhiwa kwa ulinzi kamili dhidi ya utapeli.',
+      modalTopicLabel: 'Unahitaji mwongozo katika nini?',
+      modalTopics: [
+        'Kuchagua kozi ya daraja (bridging) au ufundi baada ya KCSE',
+        'Kufanikiwa katika enzi ya leo ya teknolojia, AI na kazi mtandaoni',
+        'Maandalizi ya nyaraka za ufadhili wa masomo',
+        'Kujenga kujiamini na kuepuka dawa za kulevya',
+      ],
+      modalChannelLabel: 'Njia ya Bure Unayopendelea',
+      modalChannels: ['Kukutana Kituoni Kambini', 'Simu / SMS ya Bure', 'Barua Pepe Rasmi'],
+      modalContactLabel: 'Jina Lako na Namba ya Simu',
+      modalContactPlaceholder: 'mf. Samuel Gatluak · 0712 345 678',
+      modalMessageLabel: 'Swali Lako au Lengo la Taaluma',
+      modalMessagePlaceholder:
+        'Shiriki daraja lako la KCSE, ndoto yako ya taaluma, au changamoto ili mshauri ajiandae vyema...',
+      modalPledge:
+        'Naelewa kuwa washauri wa Kakuma Bridge HAWAOMBI kamwe M-Pesa, vocha, wala malipo yoyote.',
+      modalCancel: 'Ghairi',
+      modalSubmit: 'Tuma Ombi la Bure',
+      errContact: 'Tafadhali weka jina lako na namba ya simu ili dawati likufikie.',
+      errMessage: 'Tafadhali andika swali fupi au lengo (angalau herufi 10).',
+      errPledge: 'Tafadhali thibitisha ahadi ya bure (KSH 0) kabla ya kutuma.',
+      requestSentBanner: 'Ombi lako la ushauri wa bure limehifadhiwa salama (KSH 0).',
+    },
     domains: {
       categories: {
         'Bridging Course': 'Kozi ya Daraja (Bridging)',
@@ -1431,6 +1605,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     brand: 'جسر كاكوما',
     nav: {
       opportunities: 'الفرص المعتمدة',
+      mentors: 'المرشدون',
       pathways: 'المسارات',
       digitalSkills: 'المهارات الرقمية',
       safetyGuide: 'السلامة الرقمية',
@@ -1449,6 +1624,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       home: 'الرئيسية',
       signedInAs: 'تم الدخول باسم',
       accreditedOpportunities: 'الفرص المعتمدة',
+      mentors: 'المرشدون الموثوقون',
       graduateView: 'واجهة الخريج',
       organizationView: 'واجهة المنظمة',
       digitalSkills: 'المهارات الرقمية',
@@ -1459,6 +1635,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       tagline: 'جسر كاكوما · دعم خريجي الصف الرابع الثانوي في كاكوما 1–4 وكالوبيي',
       home: 'الرئيسية والرسالة',
       about: 'قصة المنصة',
+      mentors: 'المرشدون الموثوقون',
       digitalSkills: 'المهارات الرقمية',
       antiScamGuide: 'دليل الحماية من الاحتيال',
       partnerPortal: 'بوابة المنظمات',
@@ -1879,6 +2056,64 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ctaOpportunities: 'استكشف الفرص المعتمدة',
       ctaStudent: 'فتح بوابة الخريج',
       ctaPartner: 'فتح بوابة الشركاء',
+    },
+    mentorsPage: {
+      kicker: 'شبكة الإرشاد المجانية المعتمدة · كاكوما وكالوبيي والخريجون',
+      title: 'مرشدون موثوقون لا يطلبون المال من الطلاب أبداً',
+      subtitle:
+        'تواصل مع 16 مدرباً وممارساً تقنياً ومعلماً مهنياً وخريجاً لاجئاً معتمداً لمساعدة خريجي المرحلة الثانوية على النجاح في عصر الذكاء الاصطناعي والعمل الرقمي والطاقة المتجددة والمنح.',
+      statVerifiedCount: 'مرشدون موثوقون',
+      statFeeLabel: 'سياسة مجانية صارمة',
+      statFeeValue: 'KSH 0',
+      statRequestsLabel: 'طلباتك المجانية',
+      antiScamTitle: 'قاعدة الحماية من الاحتيال: المرشد الحقيقي لا يطلب المال أبداً',
+      antiScamDesc:
+        'تم التحقق من كل مرشد هنا عبر المراكز المسجلة في المخيم أو المعاهد التقنية أو روابط الخريجين الرسمية. إذا طلب أي شخص ينتحل صفة مرشد تحويل M-Pesa أو رصيداً أو رسوم تسجيل، فتوقف فوراً وأبلغ عنه.',
+      antiScamLink: 'افتح أكاديمية السلامة',
+      searchPlaceholder: 'ابحث باسم المرشد أو المنظمة أو المهارة أو الموضوع...',
+      locationAll: 'جميع المناطق',
+      locationKakuma: 'كاكوما 1–4',
+      locationKalobeyei: 'كالوبيي',
+      locationOnline: 'عبر الإنترنت / خريجون',
+      trackAll: 'جميع المسارات',
+      verifiedTag: 'موثوق ومجاني',
+      zeroFeeBadge: 'KSH 0 · بلا رسوم',
+      experienceSuffix: 'سنوات خبرة',
+      languagesLabel: 'اللغات',
+      availabilityLabel: 'الجلسات المجانية',
+      verificationCheckLabel: 'طريقة التوثيق',
+      verifyPortalLink: 'رابط الشريك الرسمي',
+      requestBtn: 'اطلب إرشاداً مجانياً',
+      requestedBtn: 'تم إرسال الطلب المجاني',
+      emptyTitle: 'لا يوجد مرشدون يطابقون هذا الفلتر حالياً',
+      emptyDesc: 'جرّب مسح البحث أو اختيار جميع المسارات لعرض كافة المرشدين الـ 16.',
+      resetFilters: 'عرض جميع المرشدين',
+      myRequestsTitle: 'طلبات الإرشاد المجاني المرسلة',
+      myRequestsClear: 'مسح السجل',
+      modalTitlePrefix: 'طلب جلسة مجانية مع',
+      modalSubtitle: 'مجاناً دائماً (KSH 0). يتم حفظ طلبك بأمان مع تعهد مكافحة الاحتيال.',
+      modalTopicLabel: 'ما المجال الذي تحتاج التوجيه فيه؟',
+      modalTopics: [
+        'اختيار دورة تأهيلية أو مهنية مناسبة بعد الثانوية',
+        'النجاح في عصر التقنية والذكاء الاصطناعي والعمل عن بُعد',
+        'مراجعة وثائق المنح الدراسية وخطاب الدافع',
+        'تعزيز الثقة بالنفس والابتعاد عن المخدرات',
+      ],
+      modalChannelLabel: 'طريقة التواصل المجانية المفضلة',
+      modalChannels: ['مكتب المركز داخل المخيم', 'مكالمة أو SMS مجانية', 'البريد الإلكتروني الرسمي'],
+      modalContactLabel: 'الاسم ورقم الهاتف أو وسيلة التواصل',
+      modalContactPlaceholder: 'مثال: صامويل قاتلواك · 0712 345 678',
+      modalMessageLabel: 'سؤالك أو هدفك المهني',
+      modalMessagePlaceholder:
+        'اكتب درجتك في KCSE أو حلمك المهني أو التحدي الذي تواجهه ليستعد المرشد لمساعدتك...',
+      modalPledge:
+        'أدرك أن المرشدين المعتمدين في جسر كاكوما لا يطلبون أبداً تحويل M-Pesa أو رصيداً أو رسوم تسجيل.',
+      modalCancel: 'إلغاء',
+      modalSubmit: 'إرسال الطلب المجاني',
+      errContact: 'يرجى إدخال اسمك ورقم الهاتف ليتمكن مكتب المرشد من التواصل معك.',
+      errMessage: 'يرجى كتابة سؤال أو هدف قصير (10 أحرف على الأقل).',
+      errPledge: 'يرجى تأكيد تعهد المجانية ومكافحة الاحتيال قبل الإرسال.',
+      requestSentBanner: 'تم تسجيل طلب الإرشاد المجاني بأمان (KSH 0).',
     },
     domains: {
       categories: {

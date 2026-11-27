@@ -18,6 +18,7 @@ import { DigitalSkillsHub } from './components/DigitalSkillsHub';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header, type ActiveTab } from './components/Header';
 import { LandingSection } from './components/LandingSection';
+import { MentorsDirectory } from './components/MentorsDirectory';
 import { OrganizationWorkspace } from './components/OrganizationWorkspace';
 import { SignInCard } from './components/SignInCard';
 import { StudentWorkspace } from './components/StudentWorkspace';
@@ -1029,6 +1030,15 @@ function MainApp() {
               </button>
               <button
                 type="button"
+                onClick={() => setActiveTab('mentors')}
+                className={`px-3 py-1.5 font-medium rounded-md transition-colors whitespace-nowrap ${
+                  activeTab === 'mentors' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+                }`}
+              >
+                {t.toolbar.mentors}
+              </button>
+              <button
+                type="button"
                 onClick={() => setActiveTab('student')}
                 className={`px-3 py-1.5 font-medium rounded-md transition-colors whitespace-nowrap ${
                   activeTab === 'student' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
@@ -1086,6 +1096,11 @@ function MainApp() {
           <AboutPage onNavigateTab={setActiveTab} />
         ) : activeTab === 'accredited' ? (
           <AccreditedOpportunities
+            profile={effectiveStudentProfile}
+            onNavigateTab={setActiveTab}
+          />
+        ) : activeTab === 'mentors' ? (
+          <MentorsDirectory
             profile={effectiveStudentProfile}
             onNavigateTab={setActiveTab}
           />
@@ -1164,42 +1179,49 @@ function MainApp() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>{t.footer.tagline}</p>
+      <footer className="border-t-2 border-teal-600 bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-slate-200 mt-12">
+        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <p className="text-teal-100/90 font-medium">{t.footer.tagline}</p>
           <div className="flex flex-wrap items-center gap-6">
             <button
               type="button"
               onClick={() => setActiveTab('overview')}
-              className="hover:text-slate-900 transition-colors"
+              className="text-slate-200 hover:text-teal-300 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
             >
               {t.footer.home}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('about')}
-              className="hover:text-slate-900 transition-colors"
+              className="text-slate-200 hover:text-teal-300 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
             >
               {t.footer.about}
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('mentors')}
+              className="text-slate-200 hover:text-teal-300 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
+            >
+              {t.footer.mentors}
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('skills')}
-              className="hover:text-slate-900 transition-colors"
+              className="text-slate-200 hover:text-teal-300 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
             >
               {t.footer.digitalSkills}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('safety')}
-              className="hover:text-slate-900 transition-colors"
+              className="text-slate-200 hover:text-teal-300 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
             >
               {t.footer.antiScamGuide}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('organization')}
-              className="hover:text-slate-900 transition-colors"
+              className="text-slate-200 hover:text-teal-300 transition-colors font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 rounded"
             >
               {t.footer.partnerPortal}
             </button>
