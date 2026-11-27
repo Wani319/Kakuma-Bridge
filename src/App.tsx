@@ -828,10 +828,10 @@ function MainApp() {
     if (!activePartnerSession) return;
     const samples: Omit<Parameters<typeof handleCreateProgram>[0], never>[] = [
       {
-        title: 'Solar PV & Microgrid Technician Bridging',
+        title: 'Solar PV & Microgrid Bridging',
         category: 'Bridging Course',
         description:
-          'Hands-on 12-week camp cohort training graduates to install, test, and maintain solar home and community microgrid systems without leaving Kakuma.',
+          '12-week camp training to install and maintain solar home and microgrid systems in Kakuma.',
         careerTrack: 'Renewable Energy & Trades',
         targetQuota: 25,
         minKcseGrade: 'D',
@@ -842,10 +842,10 @@ function MainApp() {
         alertChannel: 'Both',
       },
       {
-        title: 'Community Health & Digital Records Apprenticeship',
+        title: 'Community Health & Digital Records',
         category: 'Digital Apprenticeship',
         description:
-          'Trains C- and above graduates in clinic data entry, patient intake spreadsheets, and community outreach workflows across Kakuma and Kalobeyei.',
+          'Trains C- and above graduates in clinic data entry, spreadsheets, and outreach in Kakuma and Kalobeyei.',
         careerTrack: 'Healthcare & Community',
         targetQuota: 18,
         minKcseGrade: 'C-',
@@ -856,10 +856,10 @@ function MainApp() {
         alertChannel: 'Both',
       },
       {
-        title: 'East Africa STEM University Scholarship Track',
+        title: 'East Africa STEM Scholarship Track',
         category: 'Scholarship Track',
         description:
-          'Structured application readiness, academic writing, and interview prep for high-performing Form Four graduates holding valid travel documents.',
+          'Application readiness, academic writing, and interview prep for Form Four graduates with travel documents.',
         careerTrack: 'Software & Digital Work',
         targetQuota: 10,
         minKcseGrade: 'B-',

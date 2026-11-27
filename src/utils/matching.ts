@@ -377,7 +377,7 @@ export function buildAlertPayloads(
   const smsBody = rawSms.length > 175 ? rawSms.slice(0, 175) : rawSms;
 
   const emailSubject = `Eligibility Match: ${program.title} (${program.blindRefCode})`;
-  const emailBody = `Hello,\n\nBased on your Kakuma Bridge profile, you qualify for "${program.title}" (${program.category}, Ref ${program.blindRefCode}).\n\nWhy you matched: ${matchedReasons.join(' · ')}.\n\nSeats remaining: ${seatsLeft} of ${program.targetQuota} (${program.durationWeeks} weeks). Sign in to Kakuma Bridge to submit your application directly. Partner identity remains protected until shortlisting. Remember: Legitimate programs never ask for M-Pesa registration fees.`;
+  const emailBody = `Hello,\n\nYou qualify for "${program.title}" (${program.category}, Ref ${program.blindRefCode}).\n\nMatch: ${matchedReasons.join(' · ')}.\n\nSeats left: ${seatsLeft}/${program.targetQuota} (${program.durationWeeks} weeks). Sign in to Kakuma Bridge to apply directly. Real programs never charge M-Pesa fees.`;
 
   const matchReason = matchedReasons.slice(0, 3).join(' · ').slice(0, 195);
 
@@ -407,17 +407,17 @@ export function analyzeSuspiciousMessage(
       score: 0,
       findings: [
         lang === 'sw'
-          ? 'Bandika ujumbe wa SMS, WhatsApp, au kiungo cha ufadhili hapo juu kukagua.'
+          ? 'Bandika SMS, WhatsApp, au kiungo hapo juu kukagua.'
           : lang === 'ar'
-          ? 'الصق رسالة SMS أو واتساب أو رابط منحة أعلاه لفحصه.'
-          : 'Paste an SMS, WhatsApp message, or scholarship link above to inspect it.',
+          ? 'الصق رسالة SMS أو واتساب أو رابطاً أعلاه لفحصه.'
+          : 'Paste an SMS, WhatsApp message, or link above to check it.',
       ],
       guidance:
         lang === 'sw'
-          ? 'Kagua viungo na maombi ya malipo kabla ya kutuma Kitambulisho cha Mkimbizi au OTP.'
+          ? 'Kagua viungo na malipo kabla ya kutuma Kitambulisho au OTP.'
           : lang === 'ar'
-          ? 'افحص دائماً الروابط وطلبات الدفع قبل مشاركة بطاقة اللاجئ أو رمز التحقق.'
-          : 'Always inspect links and payment requests before sharing your Refugee ID or phone OTP.',
+          ? 'افحص الروابط وطلبات الدفع قبل إرسال بطاقتك أو رمز التحقق.'
+          : 'Check links and payment requests before sharing your ID or OTP.',
     };
   }
 
@@ -442,10 +442,10 @@ export function analyzeSuspiciousMessage(
     riskPoints += 45;
     findings.push(
       lang === 'sw'
-        ? 'Inadai pesa au malipo ya M-Pesa: Mashirika halali, UNHCR, na ufadhili Kakuma HAZITOZI ada ya maombi.'
+        ? 'Inadai malipo ya M-Pesa: Mashirika halali Kakuma hayatozi ada ya maombi.'
         : lang === 'ar'
-        ? 'تطلب مالاً أو دفعاً عبر M-Pesa: المنظمات الموثوقة والمفوضية لا تفرض أبداً رسوم تقديم.'
-        : 'Requests money or M-Pesa payment: Genuine NGOs, UNHCR, and scholarship programs in Kakuma NEVER charge application or processing fees.'
+        ? 'تطلب دفعاً عبر M-Pesa: المنظمات الموثوقة والمفوضية لا تفرض رسوم تقديم.'
+        : 'Demands money or M-Pesa fee: Genuine NGOs and scholarships in Kakuma never charge fees.'
     );
   }
 
@@ -463,10 +463,10 @@ export function analyzeSuspiciousMessage(
     riskPoints += 20;
     findings.push(
       lang === 'sw'
-        ? 'Shinikizo bandia la haraka: Matapeli huwaharakisha wahitimu ili watume hati bila kuuliza walimu au ofisi za kambi.'
+        ? 'Shinikizo la haraka: Matapeli huwaharakisha wanafunzi ili wasiulize shuleni.'
         : lang === 'ar'
-        ? 'ضغط استعجال مصطنع: يستعجل المحتالون الخريجين لإرسال وثائقهم دون استشارة المعلمين أو مكاتب المخيم.'
-        : 'Artificial urgency pressure: Scammers rush Form Four graduates so they submit documents without checking with teachers or camp offices.'
+        ? 'ضغط استعجال مصطنع: يستعجل المحتالون الطلاب دون استشارة المدرسة.'
+        : 'Artificial urgency: Scammers rush graduates so they skip checking with schools.'
     );
   }
 
@@ -483,10 +483,10 @@ export function analyzeSuspiciousMessage(
     riskPoints += 35;
     findings.push(
       lang === 'sw'
-        ? 'Inaomba namba za siri au picha ya kitambulisho kwenye chat: Usiwahi kutuma PIN ya M-Pesa, OTP, au picha za kitambulisho kwa namba zisizothibitishwa.'
+        ? 'Inaomba PIN, OTP, au picha ya kitambulisho kwenye chat: Usitume kwa namba zisizothibitishwa.'
         : lang === 'ar'
-        ? 'تطلب بيانات سرية أو صور وثائق عبر الدردشة: لا ترسل أبداً رموز OTP أو PIN أو صور الهوية لأرقام غير موثوقة.'
-        : 'Requests sensitive credentials or ID photos over chat: Never send M-Pesa PINs, OTP codes, or ID photos to unverified WhatsApp numbers.'
+        ? 'تطلب PIN أو OTP أو صور الهوية عبر الدردشة: لا ترسلها لأرقام غير موثوقة.'
+        : 'Asks for PINs, OTP codes, or ID photos over chat: Never send these to unverified numbers.'
     );
   }
 
@@ -507,10 +507,10 @@ export function analyzeSuspiciousMessage(
     riskPoints += 25;
     findings.push(
       lang === 'sw'
-        ? 'Kiungo kifupi au kisichothibitishwa kimegunduliwa: Viungo kama bit.ly au blogspot mara nyingi huiba namba za simu na vitambulisho.'
+        ? 'Kiungo kifupi au bandia: Viungo kama bit.ly au blogspot mara nyingi huiba data.'
         : lang === 'ar'
-        ? 'تم رصد رابط مختصر أو غير موثق: الروابط المشبوهة مثل bit.ly أو blogspot تُستخدم غالباً لسرقة أرقام الطلاب ووثائقهم.'
-        : 'Unverified or shortened link detected: Lookalike URLs (blogspot, bit.ly, random WhatsApp links) often harvest graduate phone numbers and ID scans.'
+        ? 'رابط مختصر أو مشبوه: روابط bit.ly أو blogspot تُستخدم غالباً لسرقة البيانات.'
+        : 'Shortened or lookalike link: URLs like bit.ly or blogspot often harvest phone numbers and IDs.'
     );
   }
 
@@ -519,10 +519,10 @@ export function analyzeSuspiciousMessage(
       riskPoints += 25;
       findings.push(
         lang === 'sw'
-          ? 'Dai la shirika rasmi likitumia anwani ya Gmail/Yahoo: Mashirika halali hayatumi ofa za ufadhili kupitia Gmail binafsi.'
+          ? 'Dai rasmi kwa Gmail/Yahoo: Mashirika halali hayatumi ufadhili kupitia Gmail binafsi.'
           : lang === 'ar'
-          ? 'ادعاء جهة رسمية باستخدام بريد Gmail/Yahoo مجاني: الجهات الإنسانية لا ترسل عروض المنح من بريد شخصي.'
-          : 'Official agency claim paired with a free Gmail/Yahoo address: Verified humanitarian agencies do not send official scholarship offers from personal Gmail accounts.'
+          ? 'ادعاء جهة رسمية ببريد Gmail/Yahoo: الجهات الرسمية لا ترسل منحاً من بريد شخصي.'
+          : 'Official claim from Gmail/Yahoo: Verified agencies do not send offers from personal accounts.'
       );
     }
   }
@@ -530,17 +530,17 @@ export function analyzeSuspiciousMessage(
   if (findings.length === 0) {
     findings.push(
       lang === 'sw'
-        ? 'Hakuna dalili za kawaida za kudai pesa, wizi wa OTP, au viungo bandia zilizogunduliwa hapa.'
+        ? 'Hakuna dalili za kudai pesa, wizi wa OTP, au viungo bandia.'
         : lang === 'ar'
-        ? 'لم يتم رصد مؤشرات شائعة لطلب المال أو سرقة رموز التحقق أو الروابط المزيفة في هذا النص.'
-        : 'No common fee-demand, OTP-theft, or lookalike URL indicators were detected in this snippet.'
+        ? 'لا مؤشرات لطلب المال أو سرقة رموز التحقق أو روابط مزيفة.'
+        : 'No fee demands, OTP theft, or lookalike URLs detected.'
     );
     findings.push(
       lang === 'sw'
-        ? 'Bado hakikisha namba ya kumbukumbu moja kwa moja ndani ya Kakuma Bridge au kupitia mshauri wa taaluma shuleni.'
+        ? 'Thibitisha kumbukumbu ndani ya Kakuma Bridge au ofisi ya shule kabla ya kutuma hati.'
         : lang === 'ar'
-        ? 'مع ذلك، تحقق دائماً من الرمز المرجعي داخل منصة جسر كاكوما أو عبر مرشد المدرسة قبل مشاركة وثائقك.'
-        : 'Still verify the reference code directly inside Kakuma Bridge or with your school career counselor before sharing documents.'
+        ? 'تحقق من الرمز داخل جسر كاكوما أو عبر مرشد المدرسة قبل إرسال وثائقك.'
+        : 'Verify the reference code in Kakuma Bridge or with your school counselor before sharing documents.'
     );
     return {
       riskLevel: 'Likely Safe',
@@ -548,10 +548,10 @@ export function analyzeSuspiciousMessage(
       findings,
       guidance:
         lang === 'sw'
-          ? 'Hakikisha maombi yanafanyika ndani ya lango rasmi lililothibitishwa badala ya gumzo lisilojulikana.'
+          ? 'Omba ndani ya lango rasmi lililothibitishwa pekee.'
           : lang === 'ar'
-          ? 'تأكد أن التقديم يتم عبر البوابة الرسمية الموثقة وليس عبر محادثة مجهولة.'
-          : 'Check that any application takes place inside an official verified portal rather than an unknown chat thread.',
+          ? 'قدّم عبر البوابة الرسمية الموثقة فقط.'
+          : 'Apply only inside an official verified portal.',
     };
   }
 
@@ -563,10 +563,10 @@ export function analyzeSuspiciousMessage(
       findings,
       guidance:
         lang === 'sw'
-          ? 'USILIPE pesa yoyote, usibofye kiungo, wala usitume hati. Zuia mtumaji na waonye wanafunzi wenzako.'
+          ? 'USILIPE pesa, usibofye kiungo, wala usitume hati. Zuia mtumaji.'
           : lang === 'ar'
-          ? 'لا تدفع أي مال، ولا تضغط على الرابط، ولا ترسل أي وثائق. احظر المرسل وحذّر زملاءك.'
-          : 'Do NOT pay any money, click the link, or send documents. Block the sender and warn classmates.',
+          ? 'لا تدفع مالاً ولا تفتح الرابط ولا ترسل وثائق. احظر المرسل.'
+          : 'Do not pay, click links, or send documents. Block the sender.',
     };
   }
 
@@ -576,9 +576,9 @@ export function analyzeSuspiciousMessage(
     findings,
     guidance:
       lang === 'sw'
-        ? 'Thibitisha kwa uhuru kupitia ofisi ya taaluma ya shule yako au Kakuma Bridge kabla ya kujibu.'
+        ? 'Thibitisha na ofisi ya taaluma shuleni au Kakuma Bridge kabla ya kujibu.'
         : lang === 'ar'
-        ? 'تحقق بشكل مستقل عبر مكتب التوجيه المدرسي أو جسر كاكوما قبل الرد.'
-        : 'Verify independently through your secondary school career office or Kakuma Bridge before replying.',
+        ? 'تحقق عبر التوجيه المدرسي أو جسر كاكوما قبل الرد.'
+        : 'Verify with your school office or Kakuma Bridge before replying.',
   };
 }
