@@ -1,0 +1,8 @@
+{
+  "name": "Kakuma Bridge",
+  "description": "Post-secondary pathway matching, digital skills training, anonymous organization recruitment, and anti-scam digital safety for Form Four graduates in Kakuma Refugee Camp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

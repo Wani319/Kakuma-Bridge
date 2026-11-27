@@ -1,0 +1,504 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isStudentAuth() {
+      return isVerified() || (
+        isSignedIn() &&
+        request.auth.token.firebase.sign_in_provider == 'anonymous'
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isRootAdminToken() {
+      return isVerified() && request.auth.token.email == 'amoswani27@gmail.com';
+    }
+
+    function isAdmin() {
+      return isRootAdminToken() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCampZone(z) {
+      return z is string && z in ['Kakuma 1', 'Kakuma 2', 'Kakuma 3', 'Kakuma 4', 'Kalobeyei Settlement'];
+    }
+
+    function isValidKcseGrade(g) {
+      return g is string && g in ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'E'];
+    }
+
+    function isValidCareerTrack(t) {
+      return t is string && t in [
+        'Software & Digital Work',
+        'Renewable Energy & Trades',
+        'Healthcare & Community',
+        'Business & Entrepreneurship',
+        'Education & Languages'
+      ];
+    }
+
+    function isValidChannel(c) {
+      return c is string && c in ['SMS', 'Email', 'Both'];
+    }
+
+    // --- Entity Validation Helpers ---
+    function isValidStudent(data) {
+      return data.keys().hasAll([
+          'uid', 'aliasCode', 'fullName', 'email', 'phone', 'campZone',
+          'kcseGrade', 'kcsePoints', 'careerTrack', 'hasRefugeeId',
+          'hasKcseSlip', 'hasTravelDoc', 'alertPreference',
+          'completedModules', 'safetyQuizPassed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'aliasCode', 'fullName', 'email', 'phone', 'campZone',
+          'kcseGrade', 'kcsePoints', 'careerTrack', 'hasRefugeeId',
+          'hasKcseSlip', 'hasTravelDoc', 'alertPreference',
+          'completedModules', 'safetyQuizPassed', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.aliasCode is string && data.aliasCode.size() >= 3 && data.aliasCode.size() <= 32
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && data.email is string && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24
+        && isValidCampZone(data.campZone)
+        && isValidKcseGrade(data.kcseGrade)
+        && data.kcsePoints is int && data.kcsePoints >= 1 && data.kcsePoints <= 12
+        && isValidCareerTrack(data.careerTrack)
+        && data.hasRefugeeId is bool
+        && data.hasKcseSlip is bool
+        && data.hasTravelDoc is bool
+        && isValidChannel(data.alertPreference)
+        && data.completedModules is list
+        && data.completedModules.size() <= 10
+        && (data.completedModules.size() == 0 || (data.completedModules[0] is string && data.completedModules[0].size() <= 64))
+        && data.safetyQuizPassed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudentReadiness(data) {
+      return data.keys().hasAll([
+          'uid', 'aliasCode', 'campZone', 'kcseGrade', 'kcsePoints',
+          'careerTrack', 'hasRefugeeId', 'hasKcseSlip', 'hasTravelDoc',
+          'completedModulesCount', 'alertPreference', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'aliasCode', 'campZone', 'kcseGrade', 'kcsePoints',
+          'careerTrack', 'hasRefugeeId', 'hasKcseSlip', 'hasTravelDoc',
+          'completedModulesCount', 'alertPreference', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.aliasCode is string && data.aliasCode.size() >= 3 && data.aliasCode.size() <= 32
+        && isValidCampZone(data.campZone)
+        && isValidKcseGrade(data.kcseGrade)
+        && data.kcsePoints is int && data.kcsePoints >= 1 && data.kcsePoints <= 12
+        && isValidCareerTrack(data.careerTrack)
+        && data.hasRefugeeId is bool
+        && data.hasKcseSlip is bool
+        && data.hasTravelDoc is bool
+        && data.completedModulesCount is int && data.completedModulesCount >= 0 && data.completedModulesCount <= 10
+        && isValidChannel(data.alertPreference)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrganization(data) {
+      return data.keys().hasAll([
+          'uid', 'orgName', 'coordinatorName', 'coordinatorEmail',
+          'coordinatorPhone', 'campOfficeZone', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'orgName', 'coordinatorName', 'coordinatorEmail',
+          'coordinatorPhone', 'campOfficeZone', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.orgName is string && data.orgName.size() >= 2 && data.orgName.size() <= 120
+        && data.coordinatorName is string && data.coordinatorName.size() >= 2 && data.coordinatorName.size() <= 100
+        && data.coordinatorEmail is string && data.coordinatorEmail.size() >= 3 && data.coordinatorEmail.size() <= 160
+        && data.coordinatorPhone is string && data.coordinatorPhone.size() >= 7 && data.coordinatorPhone.size() <= 24
+        && data.campOfficeZone is string && data.campOfficeZone.size() >= 2 && data.campOfficeZone.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProgram(data) {
+      return data.keys().hasAll([
+          'ownerId', 'blindRefCode', 'title', 'category', 'description',
+          'careerTrack', 'targetQuota', 'enrolledCount', 'minKcseGrade',
+          'minKcsePoints', 'requiresRefugeeId', 'requiresTravelDoc',
+          'requiredSkillsCount', 'durationWeeks', 'alertChannel',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'blindRefCode', 'title', 'category', 'description',
+          'careerTrack', 'targetQuota', 'enrolledCount', 'minKcseGrade',
+          'minKcsePoints', 'requiresRefugeeId', 'requiresTravelDoc',
+          'requiredSkillsCount', 'durationWeeks', 'alertChannel',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.blindRefCode is string && data.blindRefCode.size() >= 3 && data.blindRefCode.size() <= 24
+        && data.title is string && data.title.size() >= 4 && data.title.size() <= 120
+        && data.category is string && data.category in ['Bridging Course', 'Vocational Training', 'Scholarship Track', 'Digital Apprenticeship']
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 600
+        && data.careerTrack is string && data.careerTrack in [
+          'All Tracks',
+          'Software & Digital Work',
+          'Renewable Energy & Trades',
+          'Healthcare & Community',
+          'Business & Entrepreneurship',
+          'Education & Languages'
+        ]
+        && data.targetQuota is int && data.targetQuota >= 1 && data.targetQuota <= 500
+        && data.enrolledCount is int && data.enrolledCount >= 0 && data.enrolledCount <= 500
+        && data.enrolledCount <= data.targetQuota
+        && isValidKcseGrade(data.minKcseGrade)
+        && data.minKcsePoints is int && data.minKcsePoints >= 1 && data.minKcsePoints <= 12
+        && data.requiresRefugeeId is bool
+        && data.requiresTravelDoc is bool
+        && data.requiredSkillsCount is int && data.requiredSkillsCount >= 0 && data.requiredSkillsCount <= 10
+        && data.durationWeeks is int && data.durationWeeks >= 1 && data.durationWeeks <= 104
+        && isValidChannel(data.alertChannel)
+        && data.status is string && data.status in ['open', 'filled', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'studentId', 'studentAlias', 'studentKcseGrade', 'studentKcsePoints',
+          'studentCareerTrack', 'studentSkillsCount', 'hasRefugeeId', 'hasTravelDoc',
+          'programId', 'programOwnerId', 'programTitle', 'blindRefCode',
+          'motivationNote', 'contactChannel', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'studentId', 'studentAlias', 'studentKcseGrade', 'studentKcsePoints',
+          'studentCareerTrack', 'studentSkillsCount', 'hasRefugeeId', 'hasTravelDoc',
+          'programId', 'programOwnerId', 'programTitle', 'blindRefCode',
+          'motivationNote', 'contactChannel', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.studentId)
+        && data.studentAlias is string && data.studentAlias.size() >= 3 && data.studentAlias.size() <= 32
+        && data.studentKcseGrade is string && data.studentKcseGrade.size() >= 1 && data.studentKcseGrade.size() <= 4
+        && data.studentKcsePoints is int && data.studentKcsePoints >= 1 && data.studentKcsePoints <= 12
+        && data.studentCareerTrack is string && data.studentCareerTrack.size() >= 2 && data.studentCareerTrack.size() <= 64
+        && data.studentSkillsCount is int && data.studentSkillsCount >= 0 && data.studentSkillsCount <= 10
+        && data.hasRefugeeId is bool
+        && data.hasTravelDoc is bool
+        && isValidId(data.programId)
+        && isValidId(data.programOwnerId)
+        && data.programTitle is string && data.programTitle.size() >= 3 && data.programTitle.size() <= 120
+        && data.blindRefCode is string && data.blindRefCode.size() >= 3 && data.blindRefCode.size() <= 24
+        && data.motivationNote is string && data.motivationNote.size() >= 5 && data.motivationNote.size() <= 400
+        && isValidChannel(data.contactChannel)
+        && data.status is string && data.status in ['submitted', 'shortlisted', 'accepted', 'waitlisted']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAlert(data) {
+      return data.keys().hasAll([
+          'studentId', 'programId', 'programOwnerId', 'blindRefCode',
+          'programTitle', 'channel', 'recipientMasked', 'smsBody',
+          'emailSubject', 'emailBody', 'matchReason', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'studentId', 'programId', 'programOwnerId', 'blindRefCode',
+          'programTitle', 'channel', 'recipientMasked', 'smsBody',
+          'emailSubject', 'emailBody', 'matchReason', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.studentId)
+        && isValidId(data.programId)
+        && isValidId(data.programOwnerId)
+        && data.blindRefCode is string && data.blindRefCode.size() >= 3 && data.blindRefCode.size() <= 24
+        && data.programTitle is string && data.programTitle.size() >= 3 && data.programTitle.size() <= 120
+        && isValidChannel(data.channel)
+        && data.recipientMasked is string && data.recipientMasked.size() >= 3 && data.recipientMasked.size() <= 120
+        && data.smsBody is string && data.smsBody.size() >= 10 && data.smsBody.size() <= 180
+        && data.emailSubject is string && data.emailSubject.size() >= 5 && data.emailSubject.size() <= 140
+        && data.emailBody is string && data.emailBody.size() >= 10 && data.emailBody.size() <= 600
+        && data.matchReason is string && data.matchReason.size() >= 5 && data.matchReason.size() <= 200
+        && data.status is string && data.status in ['sent', 'read', 'applied']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Connection check path
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+
+    // Admin registry
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list, write: if false;
+    }
+
+    // Private student PII profiles
+    match /students/{studentId} {
+      allow get: if isValidId(studentId) && (isOwner(studentId) || isAdmin());
+      allow list: if isRootAdminToken() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isStudentAuth()
+        && isValidId(studentId)
+        && isOwner(studentId)
+        && isValidStudent(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isStudentAuth()
+        && isValidId(studentId)
+        && isValidStudent(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(studentId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'email', 'phone', 'campZone', 'kcseGrade', 'kcsePoints',
+              'careerTrack', 'hasRefugeeId', 'hasKcseSlip', 'hasTravelDoc',
+              'alertPreference', 'completedModules', 'safetyQuizPassed', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(studentId) && (isOwner(studentId) || isAdmin());
+    }
+
+    // Anonymized student readiness cards (no PII)
+    match /student_readiness/{studentId} {
+      allow get: if isValidId(studentId) && isSignedIn() && (
+        isOwner(studentId) ||
+        isAdmin() ||
+        exists(/databases/$(database)/documents/organizations/$(request.auth.uid))
+      );
+      allow list: if isSignedIn() && (
+        isRootAdminToken() ||
+        existing().uid == request.auth.uid ||
+        existing().kcsePoints >= 1
+      );
+      allow create: if isStudentAuth()
+        && isValidId(studentId)
+        && isOwner(studentId)
+        && isValidStudentReadiness(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isStudentAuth()
+        && isValidId(studentId)
+        && isValidStudentReadiness(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(studentId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'campZone', 'kcseGrade', 'kcsePoints', 'careerTrack',
+              'hasRefugeeId', 'hasKcseSlip', 'hasTravelDoc',
+              'completedModulesCount', 'alertPreference', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(studentId) && (isOwner(studentId) || isAdmin());
+    }
+
+    // Strictly private organization identities (NEVER readable by students)
+    match /organizations/{orgId} {
+      allow get: if isValidId(orgId) && (isOwner(orgId) || isAdmin());
+      allow list: if isRootAdminToken() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isVerified()
+        && isValidId(orgId)
+        && isOwner(orgId)
+        && isValidOrganization(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(orgId)
+        && isValidOrganization(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(orgId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'orgName', 'coordinatorName', 'coordinatorEmail',
+              'coordinatorPhone', 'campOfficeZone', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(orgId) && (isOwner(orgId) || isAdmin());
+    }
+
+    // Blind programs (no org identity stored)
+    match /programs/{programId} {
+      allow get: if isValidId(programId) && isSignedIn() && (
+        existing().status == 'open' ||
+        existing().ownerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().status == 'open' ||
+        existing().ownerId == request.auth.uid ||
+        isRootAdminToken()
+      );
+      allow create: if isVerified()
+        && isValidId(programId)
+        && isValidProgram(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().enrolledCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/organizations/$(request.auth.uid));
+      allow update: if isVerified()
+        && isValidId(programId)
+        && isValidProgram(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().ownerId == request.auth.uid && (
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'title', 'category', 'description', 'careerTrack', 'targetQuota',
+                'minKcseGrade', 'minKcsePoints', 'requiresRefugeeId',
+                'requiresTravelDoc', 'requiredSkillsCount', 'durationWeeks',
+                'alertChannel', 'status', 'updatedAt'
+              ]) ||
+              (
+                incoming().enrolledCount >= existing().enrolledCount &&
+                incoming().diff(existing()).affectedKeys().hasOnly(['enrolledCount', 'status', 'updatedAt'])
+              )
+            )
+          )
+        );
+      allow delete: if isValidId(programId) && isVerified() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Applications
+    match /applications/{applicationId} {
+      allow get: if isValidId(applicationId) && isSignedIn() && (
+        existing().studentId == request.auth.uid ||
+        existing().programOwnerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().studentId == request.auth.uid ||
+        existing().programOwnerId == request.auth.uid ||
+        isRootAdminToken()
+      );
+      allow create: if isStudentAuth()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().studentId == request.auth.uid
+        && incoming().status == 'submitted'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/programs/$(incoming().programId))
+        && get(/databases/$(database)/documents/programs/$(incoming().programId)).data.ownerId == incoming().programOwnerId
+        && get(/databases/$(database)/documents/programs/$(incoming().programId)).data.status == 'open';
+      allow update: if isVerified()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().studentId == existing().studentId
+        && incoming().programId == existing().programId
+        && incoming().programOwnerId == existing().programOwnerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().status in ['submitted', 'shortlisted']
+            && existing().programOwnerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(applicationId) && isStudentAuth() && (existing().studentId == request.auth.uid || isAdmin());
+    }
+
+    // Automated SMS / Email Eligibility Alerts
+    match /alerts/{alertId} {
+      allow get: if isValidId(alertId) && isSignedIn() && (
+        existing().studentId == request.auth.uid ||
+        existing().programOwnerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().studentId == request.auth.uid ||
+        existing().programOwnerId == request.auth.uid ||
+        isRootAdminToken()
+      );
+      allow create: if isStudentAuth()
+        && isValidId(alertId)
+        && isValidAlert(incoming())
+        && incoming().status == 'sent'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          incoming().studentId == request.auth.uid ||
+          (isVerified() && incoming().programOwnerId == request.auth.uid)
+        )
+        && exists(/databases/$(database)/documents/programs/$(incoming().programId))
+        && get(/databases/$(database)/documents/programs/$(incoming().programId)).data.ownerId == incoming().programOwnerId;
+      allow update: if isStudentAuth()
+        && isValidId(alertId)
+        && isValidAlert(incoming())
+        && incoming().studentId == existing().studentId
+        && incoming().programId == existing().programId
+        && incoming().programOwnerId == existing().programOwnerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().studentId == request.auth.uid
+            && existing().status in ['sent', 'read']
+            && incoming().status in ['read', 'applied']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(alertId) && isStudentAuth() && (existing().studentId == request.auth.uid || isAdmin());
+    }
+  }
+}

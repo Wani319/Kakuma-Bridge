@@ -1,0 +1,562 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "Student Profile",
+      "description": "Private Form Four graduate profile including contact PII, KCSE grade, available legal documents, career dream, and completed digital skill modules.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "aliasCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional student email address (may be empty for SMS-only graduates without email).",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "campZone": {
+          "type": "string",
+          "enum": ["Kakuma 1", "Kakuma 2", "Kakuma 3", "Kakuma 4", "Kalobeyei Settlement"]
+        },
+        "kcseGrade": {
+          "type": "string",
+          "enum": ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "E"]
+        },
+        "kcsePoints": {
+          "type": "integer"
+        },
+        "careerTrack": {
+          "type": "string",
+          "enum": [
+            "Software & Digital Work",
+            "Renewable Energy & Trades",
+            "Healthcare & Community",
+            "Business & Entrepreneurship",
+            "Education & Languages"
+          ]
+        },
+        "hasRefugeeId": {
+          "type": "boolean"
+        },
+        "hasKcseSlip": {
+          "type": "boolean"
+        },
+        "hasTravelDoc": {
+          "type": "boolean"
+        },
+        "alertPreference": {
+          "type": "string",
+          "enum": ["SMS", "Email", "Both"]
+        },
+        "completedModules": {
+          "type": "array"
+        },
+        "safetyQuizPassed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "aliasCode",
+        "fullName",
+        "email",
+        "phone",
+        "campZone",
+        "kcseGrade",
+        "kcsePoints",
+        "careerTrack",
+        "hasRefugeeId",
+        "hasKcseSlip",
+        "hasTravelDoc",
+        "alertPreference",
+        "completedModules",
+        "safetyQuizPassed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentReadiness": {
+      "title": "Student Readiness Card",
+      "description": "Anonymized eligibility record readable by verified partner organizations without exposing student name, email, or phone.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "aliasCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "campZone": {
+          "type": "string",
+          "enum": ["Kakuma 1", "Kakuma 2", "Kakuma 3", "Kakuma 4", "Kalobeyei Settlement"]
+        },
+        "kcseGrade": {
+          "type": "string",
+          "enum": ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "E"]
+        },
+        "kcsePoints": {
+          "type": "integer"
+        },
+        "careerTrack": {
+          "type": "string",
+          "enum": [
+            "Software & Digital Work",
+            "Renewable Energy & Trades",
+            "Healthcare & Community",
+            "Business & Entrepreneurship",
+            "Education & Languages"
+          ]
+        },
+        "hasRefugeeId": {
+          "type": "boolean"
+        },
+        "hasKcseSlip": {
+          "type": "boolean"
+        },
+        "hasTravelDoc": {
+          "type": "boolean"
+        },
+        "completedModulesCount": {
+          "type": "integer"
+        },
+        "alertPreference": {
+          "type": "string",
+          "enum": ["SMS", "Email", "Both"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "aliasCode",
+        "campZone",
+        "kcseGrade",
+        "kcsePoints",
+        "careerTrack",
+        "hasRefugeeId",
+        "hasKcseSlip",
+        "hasTravelDoc",
+        "completedModulesCount",
+        "alertPreference",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrganizationPrivate": {
+      "title": "Organization Private Profile",
+      "description": "Confidential partner organization identity and coordinator contact details. Strictly private to the owning organization.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orgName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "coordinatorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "coordinatorEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "coordinatorPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "campOfficeZone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "orgName",
+        "coordinatorName",
+        "coordinatorEmail",
+        "coordinatorPhone",
+        "campOfficeZone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlindProgram": {
+      "title": "Blind Opportunity Program",
+      "description": "Bridging course, vocational training, or scholarship track published with participant quota and eligibility criteria while shielding organization identity.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "blindRefCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Bridging Course", "Vocational Training", "Scholarship Track", "Digital Apprenticeship"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "careerTrack": {
+          "type": "string",
+          "enum": [
+            "All Tracks",
+            "Software & Digital Work",
+            "Renewable Energy & Trades",
+            "Healthcare & Community",
+            "Business & Entrepreneurship",
+            "Education & Languages"
+          ]
+        },
+        "targetQuota": {
+          "type": "integer"
+        },
+        "enrolledCount": {
+          "type": "integer"
+        },
+        "minKcseGrade": {
+          "type": "string",
+          "enum": ["A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "E"]
+        },
+        "minKcsePoints": {
+          "type": "integer"
+        },
+        "requiresRefugeeId": {
+          "type": "boolean"
+        },
+        "requiresTravelDoc": {
+          "type": "boolean"
+        },
+        "requiredSkillsCount": {
+          "type": "integer"
+        },
+        "durationWeeks": {
+          "type": "integer"
+        },
+        "alertChannel": {
+          "type": "string",
+          "enum": ["SMS", "Email", "Both"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "filled", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "blindRefCode",
+        "title",
+        "category",
+        "description",
+        "careerTrack",
+        "targetQuota",
+        "enrolledCount",
+        "minKcseGrade",
+        "minKcsePoints",
+        "requiresRefugeeId",
+        "requiresTravelDoc",
+        "requiredSkillsCount",
+        "durationWeeks",
+        "alertChannel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProgramApplication": {
+      "title": "Program Application",
+      "description": "Student application to a blind-matched program.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentAlias": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "studentKcseGrade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "studentKcsePoints": {
+          "type": "integer"
+        },
+        "studentCareerTrack": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "studentSkillsCount": {
+          "type": "integer"
+        },
+        "hasRefugeeId": {
+          "type": "boolean"
+        },
+        "hasTravelDoc": {
+          "type": "boolean"
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "programOwnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "programTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "blindRefCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "motivationNote": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "contactChannel": {
+          "type": "string",
+          "enum": ["SMS", "Email", "Both"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "shortlisted", "accepted", "waitlisted"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "studentAlias",
+        "studentKcseGrade",
+        "studentKcsePoints",
+        "studentCareerTrack",
+        "studentSkillsCount",
+        "hasRefugeeId",
+        "hasTravelDoc",
+        "programId",
+        "programOwnerId",
+        "programTitle",
+        "blindRefCode",
+        "motivationNote",
+        "contactChannel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EligibilityAlert": {
+      "title": "Eligibility Alert",
+      "description": "Automated SMS or Email alert notifying a student that they meet eligibility criteria for a blind program.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "programId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "programOwnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "blindRefCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "programTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["SMS", "Email", "Both"]
+        },
+        "recipientMasked": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "smsBody": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 180
+        },
+        "emailSubject": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 140
+        },
+        "emailBody": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "matchReason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "read", "applied"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "programId",
+        "programOwnerId",
+        "blindRefCode",
+        "programTitle",
+        "channel",
+        "recipientMasked",
+        "smsBody",
+        "emailSubject",
+        "emailBody",
+        "matchReason",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile containing contact PII and educational progress."
+    },
+    "/student_readiness/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentReadiness" },
+      "description": "Anonymized eligibility metadata readable by registered organizations for matching without exposing student PII."
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/OrganizationPrivate" },
+      "description": "Private organization details strictly isolated from students."
+    },
+    "/programs/{programId}": {
+      "schema": { "$ref": "#/entities/BlindProgram" },
+      "description": "Blind-matched opportunity listings without organization identity."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ProgramApplication" },
+      "description": "Student applications to blind programs."
+    },
+    "/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/EligibilityAlert" },
+      "description": "Dispatched SMS and Email eligibility notifications."
+    }
+  }
+}
